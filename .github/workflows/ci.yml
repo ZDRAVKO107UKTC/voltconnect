@@ -71,6 +71,8 @@ jobs:
       DEMO_STATION_PASSWORD: ci-station-secret
       SIMULATOR_CONTROL_TOKEN: ci-simulator-token
       NGINX_PORT: '8088'
+      # The browser's origin includes the port, so the API must allow exactly this origin.
+      CORS_ALLOWED_ORIGINS: http://localhost:8088
     steps:
       - uses: actions/checkout@v4
       - run: docker compose up --build -d --wait

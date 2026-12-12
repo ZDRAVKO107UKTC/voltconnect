@@ -122,7 +122,8 @@ Vercel хоства само статичния frontend. Backend-ът (Spring B
      `CORS_ALLOWED_ORIGINS=https://<вашият-проект>.vercel.app`. Settings → Networking → Generate Domain (порт 8080).
    - **simulator** – Root Directory `simulator`. Променливи:
      `CSMS_URL=ws://${{backend.RAILWAY_PRIVATE_DOMAIN}}:8080/ocpp`, `SIM_STATION_PASSWORD=${{backend.DEMO_STATION_PASSWORD}}`,
-     `SIMULATOR_CONTROL_TOKEN=${{backend.SIMULATOR_CONTROL_TOKEN}}`.
+     `SIMULATOR_CONTROL_TOKEN=${{backend.SIMULATOR_CONTROL_TOKEN}}`, `PORT=9090`
+     (Railway проверява `/health` на порта от `PORT`; без него симулаторът не минава проверката и бива спрян).
 2. **Vercel → проектът с Root Directory `frontend`.** Сложете Railway домейна в `frontend/vercel.json`
    и задайте `VITE_WS_URL=wss://<backend-домейн>.up.railway.app`.
 
