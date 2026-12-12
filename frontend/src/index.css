@@ -1,0 +1,148 @@
+/* VoltGrid design system — fonts: Space Grotesk (display), Manrope (UI, Cyrillic), IBM Plex Mono (telemetry). */
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/manrope";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-mono/600.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * VoltGrid tokens (HSL triplets, see UI_DESIGN.md). Dark is the default experience:
+ * obsidian #080D14, graphite #101923, elevated #172330, interactive #202E3C, border #293747,
+ * Volt Lime #C5FF45, Energy Blue #35D9FF. Light uses darker accents (#397500 / #007A99) for AA contrast.
+ */
+@layer base {
+  :root {
+    --background: 90 18% 96%;
+    --surface: 0 0% 100%;
+    --card: 0 0% 100%;
+    --elevated: 90 14% 98%;
+    --interactive: 210 20% 94%;
+    --foreground: 212 37% 10%;
+    --muted: 210 18% 93%;
+    --muted-foreground: 210 15% 38%;
+    --subtle-foreground: 210 12% 46%;
+    --border: 207 19% 89%;
+    --input: 207 16% 78%;
+    --ring: 192 100% 30%;
+    --primary: 91 100% 23%;
+    --primary-foreground: 0 0% 100%;
+    --primary-soft: 88 60% 92%;
+    --volt: 91 100% 23%;
+    --accent: 192 100% 30%;
+    --accent-foreground: 0 0% 100%;
+    --success: 158 70% 27%;
+    --info: 192 100% 30%;
+    --warning: 30 100% 34%;
+    --danger: 352 75% 44%;
+    --grid-line: 212 30% 20% / 0.05;
+    color-scheme: light;
+  }
+  .dark {
+    --background: 215 43% 5%;
+    --surface: 212 37% 10%;
+    --card: 212 37% 10%;
+    --elevated: 211 35% 14%;
+    --interactive: 210 30% 18%;
+    --foreground: 214 41% 97%;
+    --muted: 211 35% 14%;
+    --muted-foreground: 213 20% 67%;
+    --subtle-foreground: 216 15% 52%;
+    --border: 212 27% 22%;
+    --input: 212 24% 28%;
+    --ring: 79 100% 64%;
+    --primary: 79 100% 64%;
+    --primary-foreground: 215 43% 5%;
+    --primary-soft: 79 40% 14%;
+    --volt: 79 100% 64%;
+    --accent: 191 100% 60%;
+    --accent-foreground: 215 43% 5%;
+    --success: 158 64% 52%;
+    --info: 191 100% 60%;
+    --warning: 36 100% 67%;
+    --danger: 352 100% 68%;
+    --grid-line: 191 100% 60% / 0.045;
+    color-scheme: dark;
+  }
+  * { @apply border-border; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-background font-sans text-foreground antialiased; font-size: 15px; letter-spacing: -0.005em; }
+  h1, h2, h3, .font-display { font-family: theme("fontFamily.display"); letter-spacing: -0.025em; text-wrap: balance; }
+  :focus-visible { @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background; }
+  button:not(:disabled), [role="button"], a[href], select, summary, label[for] { cursor: pointer; }
+  ::selection { background: hsl(var(--primary) / 0.3); }
+}
+
+@layer components {
+  .skip-link { @apply sr-only; }
+  .skip-link:focus { @apply not-sr-only fixed left-4 top-3 z-[2000] rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-pop; }
+  /* Technical micro-label: uppercase mono, used for section kickers and metric captions. */
+  .eyebrow { @apply font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-muted-foreground; }
+  /* Telemetry numerals: tabular figures so live values never shift the layout. */
+  .num { font-family: theme("fontFamily.mono"); font-variant-numeric: tabular-nums slashed-zero; letter-spacing: -0.02em; }
+  .glass { @apply bg-background/80 backdrop-blur-xl; }
+  .hairline { box-shadow: inset 0 -1px 0 hsl(var(--border)); }
+  .scroll-thin { scrollbar-width: thin; scrollbar-color: hsl(var(--border)) transparent; }
+  /* Layered surface: 1px border + faint top highlight instead of drop shadows. */
+  .vg-panel { @apply rounded-xl border border-border bg-card; background-image: linear-gradient(180deg, hsl(var(--foreground) / 0.025), transparent 40%); }
+  .vg-inset { @apply rounded-lg border border-border bg-background/60; }
+  /* Circuit grid backdrop (decorative). */
+  .vg-grid { background-image: linear-gradient(hsl(var(--grid-line)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--grid-line)) 1px, transparent 1px); background-size: 32px 32px; }
+  .vg-corner { position: relative; }
+  .vg-corner::before { content: ""; position: absolute; left: -1px; top: -1px; width: 14px; height: 14px; border-left: 2px solid hsl(var(--primary)); border-top: 2px solid hsl(var(--primary)); border-top-left-radius: inherit; pointer-events: none; }
+  .energy-dash { stroke-dasharray: 4 10; animation: energyDash 1.6s linear infinite; }
+}
+
+@keyframes energyDash { to { stroke-dashoffset: -28; } }
+@keyframes vgPulse { 0% { transform: scale(1); opacity: 0.55; } 100% { transform: scale(2.4); opacity: 0; } }
+@keyframes vgBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+@keyframes vgSpin { to { transform: rotate(360deg); } }
+@keyframes vgTrace { to { stroke-dashoffset: -100; } }
+@keyframes vgScan { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
+@keyframes vgFadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Motion is decorative only: honour the OS setting (ui-ux-pro-max §7 reduced-motion). */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* ---------- Leaflet ---------- */
+.leaflet-container { font-family: inherit; background: hsl(var(--muted)); }
+.leaflet-popup-content-wrapper { border-radius: 0.875rem; border: 1px solid hsl(var(--border)); background: hsl(var(--card)); color: hsl(var(--foreground)); box-shadow: 0 18px 40px -16px rgb(0 0 0 / 0.55); }
+.leaflet-popup-tip { background: hsl(var(--card)); }
+.leaflet-popup-content { margin: 14px 16px; }
+.dark .leaflet-popup-content-wrapper, .dark .leaflet-popup-tip { background: hsl(var(--card)); color: hsl(var(--foreground)); }
+.leaflet-bar { border: 1px solid hsl(var(--border)) !important; border-radius: 0.5rem !important; overflow: hidden; box-shadow: 0 8px 24px -12px rgb(0 0 0 / 0.6) !important; }
+.leaflet-bar a { width: 36px !important; height: 36px !important; line-height: 36px !important; background: hsl(var(--card)); color: hsl(var(--foreground)); border-color: hsl(var(--border)) !important; }
+.leaflet-bar a:hover { background: hsl(var(--muted)); }
+.leaflet-control-attribution { background: hsl(var(--card) / 0.85) !important; color: hsl(var(--muted-foreground)); font-size: 10px; }
+.leaflet-control-attribution a { color: hsl(var(--accent)); }
+
+/* Markers carry a glyph as well as a colour, so status is not conveyed by colour alone. */
+.vc-marker { display: flex; align-items: center; justify-content: center; border-radius: 9999px; border: 2.5px solid #fff; box-shadow: 0 2px 6px rgb(0 0 0 / 0.4); color: #fff; transition: transform 150ms ease-out; }
+.vc-marker svg { width: 60%; height: 60%; }
+.vc-marker.is-selected { transform: scale(1.15); box-shadow: 0 0 0 4px rgb(255 255 255 / 0.55), 0 4px 12px rgb(0 0 0 / 0.45); }
+.vc-user-dot { position: relative; width: 16px; height: 16px; border-radius: 9999px; background: hsl(var(--accent)); border: 3px solid #fff; box-shadow: 0 1px 4px rgb(0 0 0 / 0.4); }
+.vc-user-dot::after { content: ''; position: absolute; inset: -3px; border-radius: 9999px; background: hsl(var(--accent) / 0.5); animation: vc-ripple 1.8s ease-out infinite; }
+@keyframes vc-ripple { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(2.6); opacity: 0; } }
+.vg-tiles-dim { filter: brightness(0.62) saturate(0.55) contrast(1.08); }
+.vg-cluster { display: flex !important; align-items: center; justify-content: center; border-radius: 9999px; background: hsl(var(--background) / 0.82); border: 2px solid hsl(var(--volt)); box-shadow: 0 0 0 6px hsl(var(--volt) / 0.14), 0 6px 18px -6px rgb(0 0 0 / 0.6); }
+.vg-cluster span { font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 13px; line-height: 1; color: hsl(var(--volt)); }
+
+/* Native select with a token-coloured chevron (keeps native keyboard/screen-reader behaviour). */
+.vc-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 0.65rem center; background-size: 1rem;
+}
+
+/* ---------- VoltNode (map + lists) ---------- */
+.vg-node { width: 100%; height: 100%; overflow: visible; transition: transform 160ms ease-out; filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.45)); }
+.vg-node.is-selected { transform: scale(1.22); }
+.vg-node.is-offline { filter: grayscale(1) opacity(0.75); }
+.vg-node-pulse { transform-origin: 12px 12px; animation: vgNodePulse 1.8s ease-out infinite; }
+@keyframes vgNodePulse { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(1.7); opacity: 0; } }
+.vg-marker { background: none; border: 0; }
+.vg-marker:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 3px; border-radius: 6px; }

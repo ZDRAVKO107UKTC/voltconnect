@@ -1,0 +1,16 @@
+[
+  { "id": "intro", "text": "Meet VoltConnect: one platform for running a network of electric vehicle charging stations, built for drivers, operators, technicians and administrators." },
+  { "id": "landing", "text": "The home page shows the network as it is right now. Fifty stations across ten Bulgarian cities, with free connectors counted live from the stations themselves." },
+  { "id": "map", "text": "Drivers find a charger on the map. Every marker combines a colour and a symbol for availability, and the list shows free connectors, power, and the price per kilowatt hour." },
+  { "id": "filter", "text": "Filters narrow the search by city, connector type, minimum power or maximum price. Here, only fast chargers of one hundred and fifty kilowatts and more." },
+  { "id": "station", "text": "Each station page shows every connector with its live status, reported over OCPP, together with the full tariff in euros. No hidden costs." },
+  { "id": "register", "text": "Creating an account takes only a few seconds, with clear validation on every field." },
+  { "id": "start", "text": "Choosing a free connector sends a remote start command to the charge point, using the OCPP one point six protocol." },
+  { "id": "live", "text": "The session page then streams power, energy and battery level as the station reports them. Data from the simulator is always clearly labelled, and estimates are never shown as measured values." },
+  { "id": "stop", "text": "Stopping sends a remote stop command. The final price is calculated only after the station confirms the end of the transaction." },
+  { "id": "admin", "text": "Operators and administrators get a real-time dashboard: stations online, free and faulted connectors, active sessions, energy and revenue, filtered by period, city or operator." },
+  { "id": "dark", "text": "Every screen works in light and dark mode, and in both Bulgarian and English." },
+  { "id": "analytics", "text": "Detailed analytics cover revenue, energy, utilisation and faults, with export to CSV and PDF." },
+  { "id": "maintenance", "text": "When a station reports a fault, a maintenance ticket opens automatically on a kanban board for the technicians." },
+  { "id": "outro", "text": "VoltConnect. Built with React, Spring Boot, PostgreSQL and OCPP. Thank you for watching." }
+]

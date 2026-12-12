@@ -1,0 +1,76 @@
+spring:
+  application:
+    name: voltconnect
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/voltconnect}
+    username: ${DB_USER:voltconnect}
+    password: ${DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: 20
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc.time_zone: UTC
+        format_sql: false
+  flyway:
+    locations: classpath:db/migration
+  jackson:
+    time-zone: UTC
+    serialization:
+      write-dates-as-timestamps: false
+  servlet:
+    multipart:
+      max-file-size: 5MB
+
+server:
+  port: ${SERVER_PORT:8080}
+  forward-headers-strategy: framework
+  error:
+    include-stacktrace: never
+
+management:
+  endpoints.web.exposure.include: health,info
+  endpoint.health.probes.enabled: true
+
+springdoc:
+  api-docs.path: /api/v3/api-docs
+  swagger-ui.path: /api/swagger-ui.html
+
+voltconnect:
+  security:
+    jwt-secret: ${JWT_SECRET:}
+    access-token-ttl-minutes: ${JWT_ACCESS_TTL_MINUTES:15}
+    refresh-token-ttl-days: ${JWT_REFRESH_TTL_DAYS:7}
+    cors-allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+    refresh-cookie-secure: ${REFRESH_COOKIE_SECURE:false}
+    auth-rate-limit-per-minute: ${AUTH_RATE_LIMIT_PER_MINUTE:20}
+  ocpp:
+    heartbeat-interval-seconds: ${OCPP_HEARTBEAT_INTERVAL:60}
+    offline-after-missed-heartbeats: 3
+    call-timeout-seconds: ${OCPP_CALL_TIMEOUT:30}
+  reservations:
+    min-minutes: 15
+    max-minutes: 120
+    max-days-ahead: 7
+    reminder-minutes-before: 15
+  pricing:
+    timezone: Europe/Sofia
+    vat-percent: 20
+  simulator:
+    enabled: false
+    base-url: ${SIMULATOR_URL:http://simulator:9090}
+    control-token: ${SIMULATOR_CONTROL_TOKEN:}
+  demo:
+    user-password: ${DEMO_USER_PASSWORD:}
+    station-password: ${DEMO_STATION_PASSWORD:}
+---
+spring:
+  config.activate.on-profile: demo
+  flyway:
+    locations: classpath:db/migration,classpath:db/demo
+voltconnect:
+  simulator:
+    enabled: true

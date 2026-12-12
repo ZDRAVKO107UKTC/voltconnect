@@ -1,0 +1,17 @@
+# Env & secrets
+.env
+*.local
+# Java
+backend/target/
+*.class
+.idea/
+*.iml
+# Node
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+# OS
+.DS_Store
+Thumbs.db
