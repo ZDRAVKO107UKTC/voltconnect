@@ -67,7 +67,7 @@ OCPP симулатора; `048–050` остават свободни за ръ
 ```bash
 # Backend: unit + интеграционни (Testcontainers, изисква Docker). Без локален JDK:
 docker run --rm -v "$PWD/backend":/app -v vc-m2:/root/.m2 -v /var/run/docker.sock:/var/run/docker.sock \
-  -w /app maven:3.9-eclipse-temurin-21 mvn -B test
+  -w /app maven:3.9-eclipse-temurin-25 mvn -B test
 # само unit тестове: mvn -B test -Pno-docker
 
 # Frontend
