@@ -33,7 +33,7 @@ export default function Analytics() {
       <div className="grid gap-6 xl:grid-cols-2">
         <ChartCard title={t('dashboard.revenueChart')} loading={tl.isLoading} empty={!tl.data?.length} actions={<ExportButtons report="revenue" filter={f} />}>
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={tl.data}><CartesianGrid {...grid} /><XAxis dataKey="period" {...axis} minTickGap={15} /><YAxis {...axis} /><Tooltip {...tooltipStyle} formatter={(v: number) => money(v)} />
+            <BarChart data={tl.data}><CartesianGrid {...grid} /><XAxis dataKey="period" {...axis} minTickGap={15} /><YAxis {...axis} /><Tooltip {...tooltipStyle} formatter={(v) => money(Number(v))} />
               <Bar dataKey="revenue" name={t('dashboard.revenue')} fill={SERIES.green} radius={[4, 4, 0, 0]} /></BarChart>
           </ResponsiveContainer>
         </ChartCard>

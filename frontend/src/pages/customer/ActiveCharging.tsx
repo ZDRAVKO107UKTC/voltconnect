@@ -116,7 +116,7 @@ function SessionView({ sessionId }: { sessionId: number }) {
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,440px)_1fr]">
         <section className="vg-panel vg-corner flex flex-col items-center gap-6 p-6" aria-live="polite">
           <EnergyRing soc={s.socPercent} powerKw={isActive ? s.currentPowerKw : null} maxPowerKw={maxKw} energyKwh={s.energyKwh} phase={phase} size={360} />
-          <p className={cn('flex items-center gap-2 font-mono text-xs uppercase tracking-[0.1em]', phase === 'faulted' ? 'text-danger' : phase === 'completed' ? 'text-success' : 'text-muted-foreground')}>
+          <p className={cn('flex items-center gap-2 font-mono text-xs uppercase tracking-widest', phase === 'faulted' ? 'text-danger' : phase === 'completed' ? 'text-success' : 'text-muted-foreground')}>
             {phase === 'finishing' ? <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden /> : phase === 'completed' ? <CheckCircle2 className="h-3.5 w-3.5" aria-hidden /> : null}
             {t(`volt.charge.phase.${phase}`)}
           </p>
@@ -148,7 +148,7 @@ function SessionView({ sessionId }: { sessionId: number }) {
           <section className="vg-panel p-5" aria-labelledby="tele">
             <div className="mb-3 flex items-center justify-between">
               <h2 id="tele" className="text-base font-semibold">{t('session.chart')}</h2>
-              {isActive && <span className="flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.1em] text-success"><span className="h-1.5 w-1.5 rounded-full bg-success" style={{ animation: 'vgBlink 1.6s infinite' }} aria-hidden />{t('volt.charge.live')}</span>}
+              {isActive && <span className="flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-widest text-success"><span className="h-1.5 w-1.5 rounded-full bg-success" style={{ animation: 'vgBlink 1.6s infinite' }} aria-hidden />{t('volt.charge.live')}</span>}
             </div>
             <div className="h-64">
               {chart.length < 2 ? <p className="flex h-full items-center justify-center text-sm text-muted-foreground">{t('session.waiting')}</p> : (
@@ -158,7 +158,7 @@ function SessionView({ sessionId }: { sessionId: number }) {
                     <CartesianGrid {...grid} />
                     <XAxis dataKey="t" {...axis} minTickGap={30} />
                     <YAxis {...axis} unit=" kW" width={70} domain={[0, Math.ceil(maxKw)]} />
-                    <Tooltip {...tooltipStyle} formatter={(v: number) => [`${num(v, 1)} kW`, t('session.power')]} />
+                    <Tooltip {...tooltipStyle} formatter={(v) => [`${num(Number(v), 1)} kW`, t('session.power')]} />
                     <Area type="monotone" dataKey="kw" stroke={SERIES.green} fill="url(#kwfill)" strokeWidth={2} dot={false} isAnimationActive={false} />
                   </AreaChart>
                 </ResponsiveContainer>

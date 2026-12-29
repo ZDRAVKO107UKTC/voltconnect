@@ -6,14 +6,14 @@ import { cn } from '@/lib/utils';
 
 // 40px default height (24px+ WCAG 2.2 target), visible press feedback, 150ms state transitions.
 const buttonVariants = cva(
-  'inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold tracking-[-0.005em] transition-[background-color,border-color,color,box-shadow,transform,filter] duration-150 ease-out active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background [&_svg]:shrink-0',
+  'inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold tracking-[-0.005em] transition-[background-color,border-color,color,box-shadow,transform,filter] duration-150 ease-out active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background [&_svg]:shrink-0',
   {
     variants: {
       variant: {
         default: 'bg-primary text-primary-foreground hover:shadow-glow hover:brightness-105',
         secondary: 'border border-border bg-interactive text-foreground hover:border-input hover:bg-elevated',
-        outline: 'border border-input bg-transparent text-foreground hover:border-primary/60 hover:bg-primary/[0.06]',
-        ghost: 'text-foreground/80 hover:bg-foreground/[0.06] hover:text-foreground',
+        outline: 'border border-input bg-transparent text-foreground hover:border-primary/60 hover:bg-primary/6',
+        ghost: 'text-foreground/80 hover:bg-foreground/6 hover:text-foreground',
         destructive: 'bg-danger text-background hover:brightness-110',
         accent: 'bg-accent text-accent-foreground hover:brightness-110',
         link: 'h-auto px-0 text-accent underline-offset-4 hover:underline active:scale-100',

@@ -55,7 +55,7 @@ OCPP симулатора; `048–050` остават свободни за ръ
 
 | Слой | |
 |------|--|
-| Frontend | React 18.3, TypeScript 5.6, Vite 5.4, Tailwind 3.4, React Router 6.28, TanStack Query 5.62, React Hook Form 7.54 + Zod 3.23, Recharts 2.13, Leaflet 1.9.4 + markercluster, i18next, Radix UI, Lucide |
+| Frontend | React 19, TypeScript 7, Vite 8, Tailwind 4, React Router 7, TanStack Query 5, React Hook Form 7 + Zod 4, Recharts 3, Leaflet 1.9.4 + markercluster, i18next, Radix UI, Lucide |
 | Backend | Java 25, Spring Boot 4.2 (Web, Security, Data JPA, Validation, WebSocket, Actuator), jjwt 0.13, Flyway, springdoc 3.3, OpenPDF 2.0.3 |
 | База | PostgreSQL 16 |
 | Симулатор | Node.js 24, ws 8.23 |

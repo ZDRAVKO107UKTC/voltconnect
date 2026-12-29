@@ -46,7 +46,7 @@ export default function Login() {
         <Button type="submit" className="w-full" loading={isSubmitting}>{t('nav.login')}</Button>
       </form>
       {DEMO_MODE && (
-        <div className="rounded-2xl bg-foreground/[0.04] p-4">
+        <div className="rounded-2xl bg-foreground/4 p-4">
           <p className="eyebrow mb-3">{t('auth.demoAccounts')}</p>
           <div className="grid grid-cols-2 gap-2">
             {DEMO_ACCOUNTS.map((a) => (

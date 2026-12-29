@@ -17,7 +17,7 @@ import type { MarkerStatus, StationSummary } from '@/lib/types';
 
 interface ConnectorTypeDto { code: string; name: string; currentType: string }
 const STATUSES: MarkerStatus[] = ['AVAILABLE', 'LIMITED', 'OCCUPIED', 'FAULTED', 'OFFLINE'];
-const floating = 'rounded-lg border border-border bg-card/95 shadow-[0_12px_32px_-16px_rgb(0_0_0/0.7)] backdrop-blur';
+const floating = 'rounded-lg border border-border bg-card/95 shadow-[0_12px_32px_-16px_rgb(0_0_0/0.7)] backdrop-blur-sm';
 
 /** Network Explorer: synchronized list + map + contextual station panel. */
 export default function MapPage() {
@@ -105,7 +105,7 @@ export default function MapPage() {
         <li key={s.id}>
           <button type="button" aria-current={current?.id === s.id || undefined} onClick={() => { select(s); setMobileList(false); }}
             className={cn('flex w-full items-center gap-3 rounded-md border border-transparent p-2.5 text-left transition-colors duration-150 hover:bg-interactive/60',
-              current?.id === s.id && 'border-primary/50 bg-primary/[0.06] hover:bg-primary/[0.08]')}>
+              current?.id === s.id && 'border-primary/50 bg-primary/6 hover:bg-primary/8')}>
             <VoltNode status={s.markerStatus} available={s.connectorsAvailable} total={s.connectorsTotal} size={34} />
             <span className="min-w-0 flex-1">
               <span className="block truncate text-sm font-semibold" title={s.name}>{s.name}</span>
@@ -138,7 +138,7 @@ export default function MapPage() {
     <div className="relative flex h-[calc(100dvh-9.6rem)] min-h-[480px] lg:h-[calc(100dvh-5.6rem)] xl:h-[calc(100dvh-4rem)]">
       <h1 className="sr-only">{t('map.title')}</h1>
       {/* Search panel (desktop: collapsible column; mobile: sheet) */}
-      <aside className={cn('z-[460] flex-col border-r border-border bg-surface',
+      <aside className={cn('z-460 flex-col border-r border-border bg-surface',
         mobileList ? 'absolute inset-0 flex' : 'hidden', 'lg:static lg:flex', panelOpen ? 'lg:w-[360px]' : 'lg:hidden')} aria-label={t('map.list')}>
         <div className="space-y-3 border-b border-border p-4">
           <div className="flex items-center justify-between">
@@ -167,7 +167,7 @@ export default function MapPage() {
           <StationMap stations={list} selected={current} onSelect={select} focus={focus} userPos={pos} layoutKey={`${panelOpen}-${!!current}`} />
         )}
         {/* floating controls */}
-        <div className="absolute left-3 right-3 top-3 z-[440] flex items-start gap-2 lg:right-auto">
+        <div className="absolute left-3 right-3 top-3 z-440 flex items-start gap-2 lg:right-auto">
           <Button variant="secondary" size="icon" className={cn(floating, 'hidden lg:inline-flex')} onClick={() => setPanelOpen((v) => !v)} aria-expanded={panelOpen} aria-label={t('map.list')}>
             {panelOpen ? <ChevronLeft className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
           </Button>
@@ -175,7 +175,7 @@ export default function MapPage() {
           <Button variant="secondary" size="icon" className={cn(floating, 'lg:hidden')} onClick={() => setMobileList(true)} aria-label={t('map.list')}><List className="h-4 w-4" /></Button>
           <Button variant="secondary" size="icon" className={cn(floating, 'lg:hidden')} onClick={locate} aria-pressed={!!pos} aria-label={t('map.nearMe')}><Crosshair className={cn('h-4 w-4', pos && 'text-accent')} /></Button>
         </div>
-        <div className={cn(floating, 'absolute bottom-6 left-3 z-[440] text-xs', current && 'max-lg:hidden')}>
+        <div className={cn(floating, 'absolute bottom-6 left-3 z-440 text-xs', current && 'max-lg:hidden')}>
           <button type="button" onClick={() => setLegendOpen((v) => !v)} aria-expanded={legendOpen} className="flex items-center gap-2 px-3 py-2 font-semibold">
             <Layers className="h-3.5 w-3.5" aria-hidden />{t('map.legend')}
           </button>
@@ -189,7 +189,7 @@ export default function MapPage() {
           )}
         </div>
         {current && (
-          <div className={cn('absolute z-[450] overflow-hidden border border-border bg-card shadow-pop',
+          <div className={cn('absolute z-450 overflow-hidden border border-border bg-card shadow-pop',
             'inset-x-0 bottom-0 max-h-[72%] rounded-t-xl', 'lg:inset-x-auto lg:bottom-3 lg:right-3 lg:top-3 lg:max-h-none lg:w-[380px] lg:rounded-xl')}>
             <StationPanel station={current} onClose={close} />
           </div>

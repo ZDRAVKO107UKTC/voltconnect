@@ -24,7 +24,7 @@ export default function Register() {
     phone: z.string().trim().max(32).regex(/^[+0-9 ()-]*$/, t('auth.invalidPhone')).optional(),
     password: passwordSchema(t),
     confirm: z.string(),
-    accept: z.literal(true, { errorMap: () => ({ message: t('auth.mustAccept') }) }),
+    accept: z.literal(true, { error: t('auth.mustAccept') }),
   }).refine((v) => v.password === v.confirm, { path: ['confirm'], message: t('auth.passwordMismatch') });
   type F = z.infer<typeof schema>;
   const { register, handleSubmit, setError, formState: { errors, isSubmitting } } = useForm<F>({ resolver: zodResolver(schema) });

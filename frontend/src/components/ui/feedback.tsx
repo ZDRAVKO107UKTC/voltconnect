@@ -17,7 +17,7 @@ export function LoadingRows({ rows = 5 }: { rows?: number }) {
 export function EmptyState({ title, description, action, icon }: { title: ReactNode; description?: ReactNode; action?: ReactNode; icon?: ReactNode }) {
   return (
     <div className="vg-panel vg-grid flex flex-col items-center justify-center gap-3 px-6 py-14 text-center">
-      <div className="flex h-12 w-12 items-center justify-center rounded-lg border border-primary/30 bg-primary/[0.08] text-primary [&_svg]:h-6 [&_svg]:w-6" aria-hidden>{icon ?? <Inbox />}</div>
+      <div className="flex h-12 w-12 items-center justify-center rounded-lg border border-primary/30 bg-primary/8 text-primary [&_svg]:h-6 [&_svg]:w-6" aria-hidden>{icon ?? <Inbox />}</div>
       <p className="font-display text-lg font-semibold">{title}</p>
       {description && <p className="max-w-md text-sm text-muted-foreground">{description}</p>}
       {action && <div className="mt-1">{action}</div>}
@@ -29,7 +29,7 @@ export function ErrorState({ error, onRetry }: { error: unknown; onRetry?: () =>
   const { t } = useTranslation();
   const msg = error instanceof ApiError ? error.message : t('common.error');
   return (
-    <div role="alert" className="flex flex-col items-center gap-3 rounded-xl border border-danger/25 bg-danger/[0.05] p-8 text-center">
+    <div role="alert" className="flex flex-col items-center gap-3 rounded-xl border border-danger/25 bg-danger/5 p-8 text-center">
       <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-danger/10 text-danger"><AlertTriangle className="h-5 w-5" aria-hidden /></div>
       <p className="text-sm font-medium">{msg}</p>
       {onRetry && <Button variant="outline" size="sm" onClick={onRetry}>{t('common.retry')}</Button>}
@@ -52,10 +52,10 @@ export function PageHeader({ title, description, actions, eyebrow }: { title: Re
 
 const TONES = {
   default: 'border border-border bg-interactive/60 text-muted-foreground',
-  green: 'border border-success/25 bg-success/[0.08] text-success',
-  blue: 'border border-info/25 bg-info/[0.08] text-info',
-  amber: 'border border-warning/25 bg-warning/[0.08] text-warning',
-  red: 'border border-danger/25 bg-danger/[0.08] text-danger',
+  green: 'border border-success/25 bg-success/8 text-success',
+  blue: 'border border-info/25 bg-info/8 text-info',
+  amber: 'border border-warning/25 bg-warning/8 text-warning',
+  red: 'border border-danger/25 bg-danger/8 text-danger',
 } as const;
 
 export function StatCard({ label, value, hint, icon, tone = 'default' }: { label: ReactNode; value: ReactNode; hint?: ReactNode; icon?: ReactNode; tone?: keyof typeof TONES }) {

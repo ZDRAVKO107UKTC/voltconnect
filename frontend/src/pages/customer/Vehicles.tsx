@@ -33,7 +33,7 @@ export default function Vehicles() {
     connectorTypeCode: z.string().optional(),
   });
   type F = z.infer<typeof schema>;
-  const form = useForm<F>({ resolver: zodResolver(schema) });
+  const form = useForm<z.input<typeof schema>, unknown, F>({ resolver: zodResolver(schema) });
   const open = (v: Vehicle | 'new') => {
     setEditing(v);
     form.reset(v === 'new' ? { make: '', model: '', licensePlate: '', batteryCapacityKwh: '', connectorTypeCode: '' }

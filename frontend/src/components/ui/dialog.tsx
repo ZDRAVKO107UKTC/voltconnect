@@ -13,11 +13,11 @@ export function Dialog({ open, onOpenChange, title, description, children, foote
   return (
     <D.Root open={open} onOpenChange={onOpenChange}>
       <D.Portal>
-        <D.Overlay className="fixed inset-0 z-[1000] bg-black/65 data-[state=open]:animate-fade-in" />
-        <D.Content className={cn('fixed left-1/2 top-1/2 z-[1001] flex max-h-[90dvh] w-[calc(100vw-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col rounded-xl border border-border bg-card shadow-pop data-[state=open]:animate-pop-in', wide ? 'max-w-3xl' : 'max-w-lg')}>
+        <D.Overlay className="fixed inset-0 z-1000 bg-black/65 data-[state=open]:animate-fade-in" />
+        <D.Content className={cn('fixed left-1/2 top-1/2 z-1001 flex max-h-[90dvh] w-[calc(100vw-2rem)] -translate-x-1/2 -translate-y-1/2 flex-col rounded-xl border border-border bg-card shadow-pop data-[state=open]:animate-pop-in', wide ? 'max-w-3xl' : 'max-w-lg')}>
           <div className="flex items-start justify-between gap-4 px-7 pb-2 pt-6">
             <div className="min-w-0">
-              <D.Title className="font-display text-xl font-semibold leading-snug tracking-[-0.025em]">{title}</D.Title>
+              <D.Title className="font-display text-xl font-semibold leading-snug tracking-tight">{title}</D.Title>
               {description ? <D.Description className="mt-1 text-sm text-muted-foreground">{description}</D.Description> : <D.Description className="sr-only">{String(title)}</D.Description>}
             </div>
             <D.Close asChild><Button variant="ghost" size="icon-sm" className="-mr-2 -mt-1" aria-label={t('common.close')}><X className="h-4 w-4" /></Button></D.Close>
@@ -35,8 +35,8 @@ export function Sheet({ open, onOpenChange, title, children }: { open: boolean; 
   return (
     <D.Root open={open} onOpenChange={onOpenChange}>
       <D.Portal>
-        <D.Overlay className="fixed inset-0 z-[1000] bg-black/65 data-[state=open]:animate-fade-in" />
-        <D.Content className="fixed inset-y-0 left-0 z-[1001] flex w-[min(20rem,85vw)] flex-col border-r border-border bg-surface shadow-pop data-[state=open]:animate-slide-in" aria-describedby={undefined}>
+        <D.Overlay className="fixed inset-0 z-1000 bg-black/65 data-[state=open]:animate-fade-in" />
+        <D.Content className="fixed inset-y-0 left-0 z-1001 flex w-[min(20rem,85vw)] flex-col border-r border-border bg-surface shadow-pop data-[state=open]:animate-slide-in" aria-describedby={undefined}>
           <D.Title className="sr-only">{title}</D.Title>
           {children}
         </D.Content>

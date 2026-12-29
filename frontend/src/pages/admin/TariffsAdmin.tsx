@@ -43,7 +43,7 @@ export default function TariffsAdmin() {
   const qc = useQueryClient();
   const [editing, setEditing] = useState<Tariff | 'new' | null>(null);
   const q = useQuery({ queryKey: ['tariffs'], queryFn: () => api<Tariff[]>('/tariffs') });
-  const form = useForm<F>({ resolver: zodResolver(schema) });
+  const form = useForm<z.input<typeof schema>, unknown, F>({ resolver: zodResolver(schema) });
   const open = (x: Tariff | 'new') => { setEditing(x); form.reset(toForm(x === 'new' ? null : x)); };
   const save = useMutation({
     mutationFn: (v: F) => {

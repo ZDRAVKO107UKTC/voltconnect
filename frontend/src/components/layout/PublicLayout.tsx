@@ -21,7 +21,7 @@ export default function PublicLayout() {
   return (
     <div className="flex min-h-dvh flex-col">
       <a href="#main" className="skip-link">{t('common.skipToContent')}</a>
-      <header className="sticky top-0 z-[500] border-b border-border bg-background/85 backdrop-blur">
+      <header className="sticky top-0 z-500 border-b border-border bg-background/85 backdrop-blur-sm">
         <div className="mx-auto flex h-16 max-w-[1320px] items-center gap-2 px-5">
           <Logo />
           <nav className="ml-6 hidden items-center lg:flex" aria-label={t('nav.menu')}>
@@ -56,7 +56,7 @@ export default function PublicLayout() {
         )}
       </Sheet>
 
-      <main id="main" tabIndex={-1} className="flex-1 outline-none"><Outlet /></main>
+      <main id="main" tabIndex={-1} className="flex-1 outline-hidden"><Outlet /></main>
       <footer className="border-t border-border bg-surface text-xs">
         <div className="mx-auto grid max-w-[1320px] gap-6 border-b border-border px-5 py-10 sm:grid-cols-[1.5fr_1fr]">
           <div className="space-y-3">
