@@ -20,7 +20,7 @@ class AuthAndAuthorizationIT extends IntegrationTestBase {
         Map<String, String> reg = Map.of("email", "new.user@example.test", "password", "Secret123", "firstName", "Нов", "lastName", "Потребител");
         Res ok = call("POST", "/auth/register", null, reg);
         assertThat(ok.status()).isEqualTo(201);
-        assertThat(ok.body().at("/user/roles/0").asText()).isEqualTo("CUSTOMER");
+        assertThat(ok.body().at("/user/roles/0").asString()).isEqualTo("CUSTOMER");
         assertThat(call("POST", "/auth/register", null, reg).status()).isEqualTo(409);
 
         String hash = jdbc.queryForObject("select password_hash from users where email = 'new.user@example.test'", String.class);
@@ -28,8 +28,8 @@ class AuthAndAuthorizationIT extends IntegrationTestBase {
 
         Res wrong = call("POST", "/auth/login", null, Map.of("email", "new.user@example.test", "password", "Wrong1234"));
         assertThat(wrong.status()).isEqualTo(401);
-        Res me = call("GET", "/users/me", ok.body().get("accessToken").asText(), null);
-        assertThat(me.body().get("email").asText()).isEqualTo("new.user@example.test");
+        Res me = call("GET", "/users/me", ok.body().get("accessToken").asString(), null);
+        assertThat(me.body().get("email").asString()).isEqualTo("new.user@example.test");
     }
 
     @Test
@@ -102,7 +102,7 @@ class AuthAndAuthorizationIT extends IntegrationTestBase {
         Long opId = jdbc.queryForObject("select operator_id from users where email = 'operator@voltconnect.demo'", Long.class);
         Long foreign = jdbc.queryForObject("select id from charging_stations where operator_id <> ? limit 1", Long.class, opId);
         Res managed = call("GET", "/stations/managed", operator, null);
-        managed.body().forEach(s -> assertThat(s.get("operatorName").asText()).isNotBlank());
+        managed.body().forEach(s -> assertThat(s.get("operatorName").asString()).isNotBlank());
         long own = jdbc.queryForObject("select count(*) from charging_stations where operator_id = ?", Long.class, opId);
         assertThat(managed.body().size()).isEqualTo((int) own);
         assertThat(call("PATCH", "/stations/" + foreign + "/operational-status", operator, Map.of("status", "MAINTENANCE")).status()).isEqualTo(403);

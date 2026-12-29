@@ -1,5 +1,5 @@
 # ---- build ----
-FROM maven:3.9-eclipse-temurin-21 AS build
+FROM maven:3.9-eclipse-temurin-25 AS build
 WORKDIR /src
 COPY pom.xml .
 RUN mvn -q -B dependency:go-offline
@@ -7,7 +7,7 @@ COPY src ./src
 RUN mvn -q -B -DskipTests package
 
 # ---- runtime ----
-FROM eclipse-temurin:21-jre
+FROM eclipse-temurin:25-jre
 # DejaVu fonts render Cyrillic text in PDF receipts/reports; curl is used by the health check.
 RUN apt-get update && apt-get install -y --no-install-recommends fonts-dejavu-core curl \
     && apt-get clean && useradd --system --uid 10001 voltconnect

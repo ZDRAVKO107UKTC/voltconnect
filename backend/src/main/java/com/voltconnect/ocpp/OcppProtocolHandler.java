@@ -1,6 +1,6 @@
 package com.voltconnect.ocpp;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 
 /**
  * Version-specific adapter (one per OCPP-J sub-protocol). OCPP 1.6J is implemented by {@link Ocpp16ProtocolHandler};

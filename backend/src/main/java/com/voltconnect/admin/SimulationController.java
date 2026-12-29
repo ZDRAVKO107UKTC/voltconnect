@@ -1,7 +1,7 @@
 package com.voltconnect.admin;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import com.voltconnect.audit.AuditService;
 import com.voltconnect.common.ApiException;
 import com.voltconnect.config.AppProperties;
@@ -54,18 +54,18 @@ public class SimulationController {
 
     @PostMapping("/scenario")
     public JsonNode scenario(@RequestBody JsonNode body) {
-        String name = body.path("name").asText();
-        String station = body.path("stationId").asText();
+        String name = body.path("name").asString();
+        String station = body.path("stationId").asString();
         if (!SCENARIOS.contains(name) || !station.matches("[A-Za-z0-9_.-]{1,48}")) {
             throw ApiException.badRequest("INVALID_SCENARIO", "Невалиден сценарий");
         }
         var req = mapper.createObjectNode().put("name", name).put("stationId", station)
                 .put("connectorId", Math.max(1, body.path("connectorId").asInt(1)));
         if (body.hasNonNull("errorCode")) {
-            req.put("errorCode", body.get("errorCode").asText().replaceAll("[^A-Za-z]", ""));
+            req.put("errorCode", body.get("errorCode").asString().replaceAll("[^A-Za-z]", ""));
         }
         if (body.hasNonNull("idTag")) {
-            req.put("idTag", body.get("idTag").asText().replaceAll("[^A-Za-z0-9]", ""));
+            req.put("idTag", body.get("idTag").asString().replaceAll("[^A-Za-z0-9]", ""));
         }
         audit.log("SIMULATION_SCENARIO", "SIMULATOR", station, req.toString());
         return call("POST", "/scenario", req.toString());
@@ -83,7 +83,7 @@ public class SimulationController {
             HttpResponse<String> res = http.send(b.build(), HttpResponse.BodyHandlers.ofString());
             JsonNode json = mapper.readTree(res.body().isBlank() ? "{}" : res.body());
             if (res.statusCode() >= 400) {
-                throw ApiException.badRequest("SIMULATOR_ERROR", json.path("error").asText("Грешка в симулатора"));
+                throw ApiException.badRequest("SIMULATOR_ERROR", json.path("error").asString("Грешка в симулатора"));
             }
             return json;
         } catch (ApiException e) {

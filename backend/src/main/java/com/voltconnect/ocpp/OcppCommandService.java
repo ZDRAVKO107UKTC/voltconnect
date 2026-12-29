@@ -1,8 +1,8 @@
 package com.voltconnect.ocpp;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.node.ObjectNode;
 import com.voltconnect.common.ApiException;
 import com.voltconnect.config.AppProperties;
 import com.voltconnect.station.ChargingStation;
@@ -156,7 +156,7 @@ public class OcppCommandService {
     }
 
     static CommandStatus interpret(JsonNode resp) {
-        String status = resp == null || resp.get("status") == null ? "" : resp.get("status").asText();
+        String status = resp == null || resp.get("status") == null ? "" : resp.get("status").asString();
         return switch (status) {
             case "Accepted", "Scheduled", "Unlocked" -> CommandStatus.ACCEPTED;
             default -> CommandStatus.REJECTED;

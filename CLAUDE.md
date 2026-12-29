@@ -3,9 +3,9 @@
 Full-stack EV charging network management (diploma project). Modular monolith.
 
 ## Layout
-- `backend/` – Java 21, Spring Boot 3.3.5, Maven. Packages under `com.voltconnect.*` are modules (auth, station, ocpp, session, reservation, tariff, payment, maintenance, analytics, realtime, …).
+- `backend/` – Java 25, Spring Boot 4.2, Maven. Packages under `com.voltconnect.*` are modules (auth, station, ocpp, session, reservation, tariff, payment, maintenance, analytics, realtime, …).
 - `frontend/` – React 18 + TS + Vite + Tailwind. Pages in `src/pages/{public,auth,customer,admin,staff}`, i18n in `src/i18n/{bg,en}.ts` (BG is default; keep both in sync).
-- `simulator/` – Node 20 OCPP 1.6J charge point simulator (real WebSocket clients).
+- `simulator/` – Node 24 OCPP 1.6J charge point simulator (real WebSocket clients).
 - `nginx/` – gateway config; `docs/` – Bulgarian documentation; `database/` – DB notes.
 
 ## Rules

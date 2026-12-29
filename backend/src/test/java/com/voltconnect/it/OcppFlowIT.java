@@ -1,7 +1,7 @@
 package com.voltconnect.it;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.node.ObjectNode;
 import org.junit.jupiter.api.Test;
 
 import java.net.URI;
@@ -65,12 +65,12 @@ class OcppFlowIT extends IntegrationTestBase {
                 try {
                     JsonNode msg = mapper.readTree(buf.toString());
                     buf.setLength(0);
-                    String id = msg.get(1).asText();
+                    String id = msg.get(1).asString();
                     switch (msg.get(0).asInt()) {
                         case 3 -> pending.remove(id).complete(msg.get(2));
-                        case 4 -> pending.remove(id).complete(mapper.createObjectNode().put("error", msg.get(2).asText()));
+                        case 4 -> pending.remove(id).complete(mapper.createObjectNode().put("error", msg.get(2).asString()));
                         case 2 -> {
-                            String action = msg.get(2).asText();
+                            String action = msg.get(2).asString();
                             received.add(action);
                             String status = "UnlockConnector".equals(action) ? "Unlocked" : "Accepted";
                             w.sendText("[3,\"" + id + "\",{\"status\":\"" + status + "\"}]", true);
@@ -115,20 +115,20 @@ class OcppFlowIT extends IntegrationTestBase {
 
         ChargePoint cp = new ChargePoint().connect(STATION_PASSWORD);
         JsonNode boot = cp.call("BootNotification", obj().put("chargePointVendor", "Test").put("chargePointModel", "IT"));
-        assertThat(boot.get("status").asText()).isEqualTo("Accepted");
+        assertThat(boot.get("status").asString()).isEqualTo("Accepted");
         assertThat(cp.call("Heartbeat", obj()).has("currentTime")).isTrue();
         cp.call("StatusNotification", obj().put("connectorId", 1).put("status", "Available").put("errorCode", "NoError"));
-        assertThat(call("GET", "/stations/" + stationId, null, null).body().get("commStatus").asText()).isEqualTo("ONLINE");
+        assertThat(call("GET", "/stations/" + stationId, null, null).body().get("commStatus").asString()).isEqualTo("ONLINE");
 
-        assertThat(cp.call("Authorize", obj().put("idTag", idTag)).at("/idTagInfo/status").asText()).isEqualTo("Accepted");
-        assertThat(cp.call("Authorize", obj().put("idTag", "UNKNOWN01")).at("/idTagInfo/status").asText()).isEqualTo("Invalid");
+        assertThat(cp.call("Authorize", obj().put("idTag", idTag)).at("/idTagInfo/status").asString()).isEqualTo("Accepted");
+        assertThat(cp.call("Authorize", obj().put("idTag", "UNKNOWN01")).at("/idTagInfo/status").asString()).isEqualTo("Invalid");
         assertThat(cp.call("Heartbeat", mapper.createObjectNode()).has("currentTime")).isTrue();
         JsonNode bad = cp.call("StartTransaction", obj().put("connectorId", 1).put("idTag", idTag));
         assertThat(bad.has("error")).as("missing meterStart is a protocol error").isTrue();
 
         Instant start = Instant.now().minusSeconds(20 * 60);
         JsonNode started = cp.call("StartTransaction", obj().put("connectorId", 1).put("idTag", idTag).put("meterStart", 1000).put("timestamp", start.toString()));
-        assertThat(started.at("/idTagInfo/status").asText()).isEqualTo("Accepted");
+        assertThat(started.at("/idTagInfo/status").asString()).isEqualTo("Accepted");
         int tx = started.get("transactionId").asInt();
         cp.call("StatusNotification", obj().put("connectorId", 1).put("status", "Charging").put("errorCode", "NoError"));
 
@@ -141,7 +141,7 @@ class OcppFlowIT extends IntegrationTestBase {
         cp.call("MeterValues", mv);
 
         JsonNode active = call("GET", "/sessions/active", token, null).body();
-        assertThat(active.get("status").asText()).isEqualTo("ACTIVE");
+        assertThat(active.get("status").asString()).isEqualTo("ACTIVE");
         assertThat(active.get("energyKwh").decimalValue()).isEqualByComparingTo("10");
         assertThat(active.get("socPercent").asInt()).isEqualTo(45);
         assertThat(active.get("totalCost").isNull()).as("final cost only after stop").isTrue();
@@ -152,7 +152,7 @@ class OcppFlowIT extends IntegrationTestBase {
 
         long sessionId = active.get("id").asLong();
         JsonNode done = call("GET", "/sessions/" + sessionId, token, null).body().get("session");
-        assertThat(done.get("status").asText()).isEqualTo("COMPLETED");
+        assertThat(done.get("status").asString()).isEqualTo("COMPLETED");
         assertThat(done.get("energyKwh").decimalValue()).isEqualByComparingTo("20");
         assertThat(done.get("totalCost").decimalValue()).isPositive();
         assertThat(jdbc.queryForObject("select count(*) from payments where session_id = ? and status = 'SUCCEEDED'", Long.class, sessionId)).isEqualTo(1);
@@ -174,7 +174,7 @@ class OcppFlowIT extends IntegrationTestBase {
         // disconnect -> communication status OFFLINE, independent from the connector status
         cp.ws.sendClose(WebSocket.NORMAL_CLOSURE, "bye").get();
         await().atMost(java.time.Duration.ofSeconds(10)).untilAsserted(() ->
-                assertThat(call("GET", "/stations/" + stationId, null, null).body().get("commStatus").asText()).isEqualTo("OFFLINE"));
+                assertThat(call("GET", "/stations/" + stationId, null, null).body().get("commStatus").asString()).isEqualTo("OFFLINE"));
     }
 
     @Test
@@ -188,9 +188,9 @@ class OcppFlowIT extends IntegrationTestBase {
 
         Res unlock = call("POST", base + "unlock-connector", technician, Map.of("connectorNumber", 1));
         assertThat(unlock.status()).isEqualTo(200);
-        assertThat(unlock.body().get("status").asText()).isEqualTo("ACCEPTED");
+        assertThat(unlock.body().get("status").asString()).isEqualTo("ACCEPTED");
         Res trigger = call("POST", base + "trigger-message", technician, Map.of("requestedMessage", "StatusNotification"));
-        assertThat(trigger.body().get("status").asText()).isEqualTo("ACCEPTED");
+        assertThat(trigger.body().get("status").asString()).isEqualTo("ACCEPTED");
         assertThat(cp.received).contains("UnlockConnector", "TriggerMessage");
 
         assertThat(call("POST", base + "trigger-message", technician, Map.of("requestedMessage", "DeleteEverything")).status()).isEqualTo(400);

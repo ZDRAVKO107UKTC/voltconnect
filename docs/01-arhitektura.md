@@ -31,8 +31,8 @@ flowchart LR
 | Компонент | Технологии | Отговорност |
 |-----------|------------|-------------|
 | Frontend | React 18, TypeScript, Vite, Tailwind, TanStack Query, React Hook Form + Zod, Recharts, Leaflet | Потребителски интерфейс за 4 роли, BG/EN, тъмна/светла тема |
-| Backend | Java 21, Spring Boot 3.3, Spring Security, JPA, Flyway, WebSocket | REST API, JWT, OCPP 1.6J CSMS, бизнес логика, събития в реално време |
-| Симулатор | Node.js 20, `ws` | Емулира до 50 зарядни станции като реални OCPP клиенти |
+| Backend | Java 25, Spring Boot 4.2, Spring Security, JPA, Flyway, WebSocket | REST API, JWT, OCPP 1.6J CSMS, бизнес логика, събития в реално време |
+| Симулатор | Node.js 24, `ws` | Емулира до 50 зарядни станции като реални OCPP клиенти |
 | База данни | PostgreSQL 16 | Данни, ограничения за цялост (exclusion constraint, частични уникални индекси) |
 | Gateway | Nginx | Един произход за SPA, API, WebSocket и OCPP; защитни HTTP заглавия; rate limit |
 

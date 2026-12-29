@@ -35,7 +35,7 @@ class ReservationConcurrencyIT extends IntegrationTestBase {
         if (r.status() != 201) {
             throw new IllegalStateException("register failed " + r);
         }
-        return r.body().get("accessToken").asText();
+        return r.body().get("accessToken").asString();
     }
 
     private static Map<String, Object> slot(Long connectorId, Instant start, long seconds) {
