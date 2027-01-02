@@ -27,6 +27,8 @@ test('technician sees the maintenance board but not user management', async ({ p
 
 test('command palette opens with Ctrl+K and navigates', async ({ page }) => {
   await login(page, 'admin@voltconnect.demo');
+  // The login page stays on screen briefly after the URL changes; the shortcut is active once the app layout is shown.
+  await expect(page.locator('[aria-keyshortcuts~="Control+K"]')).toBeVisible();
   await page.keyboard.press('Control+k');
   const box = page.getByRole('combobox');
   await expect(box).toBeFocused();
