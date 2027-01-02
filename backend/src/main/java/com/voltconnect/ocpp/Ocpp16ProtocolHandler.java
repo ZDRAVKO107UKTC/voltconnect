@@ -1,8 +1,8 @@
 package com.voltconnect.ocpp;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.node.ObjectNode;
 import com.voltconnect.config.AppProperties;
 import com.voltconnect.session.ChargingSessionService;
 import com.voltconnect.session.SessionDtos.MeterSample;
@@ -113,8 +113,8 @@ public class Ocpp16ProtocolHandler implements OcppProtocolHandler {
                 throw new OcppException(OcppError.OccurenceConstraintViolation, "sampledValue is required");
             }
             for (JsonNode sv : sampled) {
-                String measurand = sv.hasNonNull("measurand") ? sv.get("measurand").asText() : "Energy.Active.Import.Register";
-                String unit = sv.hasNonNull("unit") ? sv.get("unit").asText() : null;
+                String measurand = sv.hasNonNull("measurand") ? sv.get("measurand").asString() : "Energy.Active.Import.Register";
+                String unit = sv.hasNonNull("unit") ? sv.get("unit").asString() : null;
                 BigDecimal v;
                 try {
                     v = new BigDecimal(requireText(sv, "value", 64));
@@ -145,13 +145,13 @@ public class Ocpp16ProtocolHandler implements OcppProtocolHandler {
         if (n == null || n.isNull()) {
             throw new OcppException(OcppError.OccurenceConstraintViolation, field + " is required");
         }
-        if (!n.isTextual()) {
+        if (!n.isString()) {
             throw new OcppException(OcppError.TypeConstraintViolation, field + " must be a string");
         }
-        if (n.asText().length() > maxLen) {
+        if (n.asString().length() > maxLen) {
             throw new OcppException(OcppError.PropertyConstraintViolation, field + " is too long");
         }
-        return n.asText();
+        return n.asString();
     }
 
     private static String optText(JsonNode p, String field, int maxLen) {

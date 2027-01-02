@@ -1,7 +1,7 @@
 package com.voltconnect.ocpp;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import org.springframework.web.socket.CloseStatus;
@@ -105,8 +105,8 @@ public class OcppWebSocketHandler extends TextWebSocketHandler implements SubPro
     private String extractId(String text) {
         try {
             JsonNode n = mapper.readTree(text);
-            if (n != null && n.isArray() && n.size() > 1 && n.get(1).isTextual()) {
-                return n.get(1).asText();
+            if (n != null && n.isArray() && n.size() > 1 && n.get(1).isString()) {
+                return n.get(1).asString();
             }
         } catch (Exception ignored) {
             // malformed frame - fall through

@@ -90,7 +90,7 @@ export default function Dashboard() {
       {/* Middle: network graph, incidents, distribution */}
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] 2xl:grid-cols-[minmax(0,1.3fr)_minmax(0,0.85fr)_minmax(0,0.85fr)]">
         <Panel title={t('volt.flow.title')} action={more('/map', t('volt.nav.networkMap'))}>
-          {stations.isLoading ? <Skeleton className="aspect-[600/460]" /> : <EnergyFlow nodes={nodes} maxKw={Math.max(50, ...nodes.map((n) => n.kw ?? 0))} />}
+          {stations.isLoading ? <Skeleton className="aspect-600/460" /> : <EnergyFlow nodes={nodes} maxKw={Math.max(50, ...nodes.map((n) => n.kw ?? 0))} />}
           <p className="mt-2 text-xs text-muted-foreground">{t('volt.cc.flowHint')}</p>
         </Panel>
         <Panel title={`${t('volt.cc.incidents')} · ${incidents.length}`} action={more('/maintenance', t('common.all'))}>

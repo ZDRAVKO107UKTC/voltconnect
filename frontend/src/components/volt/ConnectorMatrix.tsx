@@ -10,8 +10,8 @@ const TONE: Record<ConnectorStatus, Tone> = {
   FAULTED: 'danger', UNAVAILABLE: 'muted', OFFLINE: 'muted',
 };
 const CELL: Record<Tone, string> = {
-  volt: 'border-volt/45 bg-volt/[0.06]', accent: 'border-accent/45 bg-accent/[0.07]', warning: 'border-warning/45 bg-warning/[0.07]',
-  danger: 'border-danger/55 bg-danger/[0.08]', muted: 'border-border bg-background/40 opacity-75',
+  volt: 'border-volt/45 bg-volt/6', accent: 'border-accent/45 bg-accent/[0.07]', warning: 'border-warning/45 bg-warning/[0.07]',
+  danger: 'border-danger/55 bg-danger/8', muted: 'border-border bg-background/40 opacity-75',
 };
 const TEXT: Record<Tone, string> = { volt: 'text-volt', accent: 'text-accent', warning: 'text-warning', danger: 'text-danger', muted: 'text-muted-foreground' };
 

@@ -6,12 +6,12 @@ const badgeVariants = cva('inline-flex items-center gap-1.5 whitespace-nowrap ro
   variants: {
     variant: {
       default: 'border-border bg-interactive/60 text-foreground',
-      success: 'border-success/25 bg-success/[0.08] text-success',
-      info: 'border-info/25 bg-info/[0.08] text-info',
-      warning: 'border-warning/25 bg-warning/[0.08] text-warning',
-      danger: 'border-danger/30 bg-danger/[0.1] text-danger',
+      success: 'border-success/25 bg-success/8 text-success',
+      info: 'border-info/25 bg-info/8 text-info',
+      warning: 'border-warning/25 bg-warning/8 text-warning',
+      danger: 'border-danger/30 bg-danger/10 text-danger',
       muted: 'border-border bg-transparent text-muted-foreground',
-      accent: 'border-accent/25 bg-accent/[0.08] text-accent',
+      accent: 'border-accent/25 bg-accent/8 text-accent',
     },
   },
   defaultVariants: { variant: 'default' },

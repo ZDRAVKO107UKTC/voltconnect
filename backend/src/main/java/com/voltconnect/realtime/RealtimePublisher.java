@@ -1,7 +1,7 @@
 package com.voltconnect.realtime;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 import com.voltconnect.security.UserPrincipal;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -69,7 +69,7 @@ public class RealtimePublisher {
             String json;
             try {
                 json = mapper.writeValueAsString(event);
-            } catch (JsonProcessingException e) {
+            } catch (JacksonException e) {
                 log.warn("Cannot serialize realtime event {}", event.type(), e);
                 return;
             }

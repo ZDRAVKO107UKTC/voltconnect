@@ -19,8 +19,9 @@ spring:
     locations: classpath:db/migration
   jackson:
     time-zone: UTC
-    serialization:
-      write-dates-as-timestamps: false
+    deserialization:
+      # Jackson 3 rejects missing primitives by default; keep the API lenient as before
+      fail-on-null-for-primitives: false
   servlet:
     multipart:
       max-file-size: 5MB

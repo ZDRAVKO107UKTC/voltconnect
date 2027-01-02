@@ -39,6 +39,7 @@ export function stationSchema(isNew: boolean) {
   });
 }
 export type StationFormValues = z.infer<ReturnType<typeof stationSchema>>;
+type StationFormInput = z.input<ReturnType<typeof stationSchema>>;
 
 export function toForm(s: StationDetail | null): StationFormValues {
   if (!s) return { code: '', name: '', ocppId: '', country: 'BG', city: '', address: '', latitude: 42.6977, longitude: 23.3219, maxPowerKw: 50, openingHours: '24/7',
@@ -62,7 +63,7 @@ export function toRequest(v: StationFormValues, isNew: boolean) {
 export function StationForm({ id, station, onSubmit }: { id: string; station: StationDetail | null; onSubmit: (v: StationFormValues) => void }) {
   const { t } = useTranslation();
   const isNew = !station;
-  const form = useForm<StationFormValues>({ resolver: zodResolver(stationSchema(isNew)), defaultValues: toForm(station) });
+  const form = useForm<StationFormInput, unknown, StationFormValues>({ resolver: zodResolver(stationSchema(isNew)), defaultValues: toForm(station) });
   useEffect(() => { form.reset(toForm(station)); }, [station, form]);
   const conns = useFieldArray({ control: form.control, name: 'connectors' });
   const tariffs = useQuery({ queryKey: ['tariffs'], queryFn: () => api<Tariff[]>('/tariffs') });

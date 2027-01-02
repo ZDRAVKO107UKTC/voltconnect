@@ -29,7 +29,7 @@ export function Photo({ id, alt, className, sizes = '(min-width: 1024px) 50vw, 1
 export function IllustrationTag({ className }: { className?: string }) {
   const { t } = useTranslation();
   return (
-    <span title={t('volt.photo.illustrationHint')} className={cn('inline-flex items-center gap-1 rounded-md bg-black/60 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-white backdrop-blur', className)}>
+    <span title={t('volt.photo.illustrationHint')} className={cn('inline-flex items-center gap-1 rounded-md bg-black/60 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-white backdrop-blur-sm', className)}>
       <ImageIcon className="h-3 w-3" aria-hidden />{t('volt.photo.illustration')}
       <span className="sr-only">: {t('volt.photo.illustrationHint')}</span>
     </span>
@@ -45,7 +45,7 @@ export function StationPhoto({ stationId, className }: { stationId: string | num
   return (
     <div className={cn('relative overflow-hidden bg-surface', className)}>
       <Photo id={id} alt={t('volt.photo.station')} sizes="(min-width: 1024px) 60vw, 100vw" />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent" aria-hidden />
+      <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-background/70 via-transparent to-transparent" aria-hidden />
       <IllustrationTag className="absolute right-2 top-2" />
     </div>
   );

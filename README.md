@@ -55,10 +55,10 @@ OCPP симулатора; `048–050` остават свободни за ръ
 
 | Слой | |
 |------|--|
-| Frontend | React 18.3, TypeScript 5.6, Vite 5.4, Tailwind 3.4, React Router 6.28, TanStack Query 5.62, React Hook Form 7.54 + Zod 3.23, Recharts 2.13, Leaflet 1.9.4 + markercluster, i18next, Radix UI, Lucide |
-| Backend | Java 21, Spring Boot 3.3.5 (Web, Security, Data JPA, Validation, WebSocket, Actuator), jjwt 0.12.6, Flyway, springdoc 2.6, OpenPDF 2.0.3 |
+| Frontend | React 19, TypeScript 7, Vite 8, Tailwind 4, React Router 7, TanStack Query 5, React Hook Form 7 + Zod 4, Recharts 3, Leaflet 1.9.4 + markercluster, i18next, Radix UI, Lucide |
+| Backend | Java 25, Spring Boot 4.2 (Web, Security, Data JPA, Validation, WebSocket, Actuator), jjwt 0.13, Flyway, springdoc 3.3, OpenPDF 2.0.3 |
 | База | PostgreSQL 16 |
-| Симулатор | Node.js 20, ws 8.18 |
+| Симулатор | Node.js 24, ws 8.23 |
 | Тестове | JUnit 5, Mockito, AssertJ, Testcontainers 1.21.4, Vitest 2.1, Testing Library, Playwright 1.49, node:test |
 | Инфраструктура | Docker, Docker Compose, Nginx 1.27, GitHub Actions |
 
@@ -67,7 +67,7 @@ OCPP симулатора; `048–050` остават свободни за ръ
 ```bash
 # Backend: unit + интеграционни (Testcontainers, изисква Docker). Без локален JDK:
 docker run --rm -v "$PWD/backend":/app -v vc-m2:/root/.m2 -v /var/run/docker.sock:/var/run/docker.sock \
-  -w /app maven:3.9-eclipse-temurin-21 mvn -B test
+  -w /app maven:3.9-eclipse-temurin-25 mvn -B test
 # само unit тестове: mvn -B test -Pno-docker
 
 # Frontend

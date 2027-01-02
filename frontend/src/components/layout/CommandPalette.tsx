@@ -84,13 +84,13 @@ export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenCh
   return (
     <D.Root open={open} onOpenChange={onOpenChange}>
       <D.Portal>
-        <D.Overlay className="fixed inset-0 z-[1200] bg-black/65 data-[state=open]:animate-fade-in" />
-        <D.Content className="fixed left-1/2 top-[12vh] z-[1201] w-[calc(100vw-1.5rem)] max-w-xl -translate-x-1/2 overflow-hidden rounded-xl border border-border bg-card shadow-pop data-[state=open]:animate-fade-in" aria-describedby="vg-palette-hint">
+        <D.Overlay className="fixed inset-0 z-1200 bg-black/65 data-[state=open]:animate-fade-in" />
+        <D.Content className="fixed left-1/2 top-[12vh] z-1201 w-[calc(100vw-1.5rem)] max-w-xl -translate-x-1/2 overflow-hidden rounded-xl border border-border bg-card shadow-pop data-[state=open]:animate-fade-in" aria-describedby="vg-palette-hint">
           <D.Title className="sr-only">{t('volt.palette.open')}</D.Title>
           <div className="flex items-center gap-3 border-b border-border px-4">
             <Search className="h-4 w-4 text-muted-foreground" aria-hidden />
             <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={onKey} placeholder={t('volt.palette.placeholder')}
-              className="h-14 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted-foreground" role="combobox" aria-expanded="true"
+              className="h-14 flex-1 bg-transparent text-[15px] outline-hidden placeholder:text-muted-foreground" role="combobox" aria-expanded="true"
               aria-controls="vg-palette-list" aria-activedescendant={items[active] ? `vgp-${items[active].id}` : undefined} aria-label={t('volt.palette.placeholder')} />
             <kbd className="hidden rounded border border-border px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground sm:block">ESC</kbd>
           </div>

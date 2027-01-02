@@ -24,11 +24,11 @@ export function AnalyticsFilters({ value, onChange }: { value: AFilter; onChange
   const set = (k: keyof AFilter) => (e: { target: { value: string } }) => onChange({ ...value, [k]: e.target.value });
   const presets = [7, 30, 90, 365];
   return (
-    <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-foreground/[0.06] bg-card p-2 shadow-card">
-      <div className="flex w-full rounded-full bg-foreground/[0.06] p-1 sm:w-auto [&>button]:flex-1 sm:[&>button]:flex-none" role="group" aria-label={t('analytics.period')}>{presets.map((d) => {
+    <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-foreground/6 bg-card p-2 shadow-card">
+      <div className="flex w-full rounded-full bg-foreground/6 p-1 sm:w-auto [&>button]:flex-1 sm:[&>button]:flex-none" role="group" aria-label={t('analytics.period')}>{presets.map((d) => {
         const active = value.from === defaultFilter(d).from && value.to === defaultFilter(d).to;
         return <button key={d} type="button" aria-pressed={active} onClick={() => onChange({ ...defaultFilter(d), city: value.city, operatorId: value.operatorId, stationId: value.stationId })}
-          className={`h-8 rounded-full px-3.5 text-xs font-medium transition-colors duration-150 ${active ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'}`}>{d === 365 ? t('analytics.year') : `${d} ${t('analytics.days')}`}</button>;
+          className={`h-8 rounded-full px-3.5 text-xs font-medium transition-colors duration-150 ${active ? 'bg-card text-foreground shadow-xs' : 'text-muted-foreground hover:text-foreground'}`}>{d === 365 ? t('analytics.year') : `${d} ${t('analytics.days')}`}</button>;
       })}</div>
       <span className="hidden h-6 w-px bg-border md:block" aria-hidden />
       <Input aria-label={t('common.from')} type="date" className="h-9 w-full sm:w-auto" value={value.from} max={value.to} onChange={set('from')} />

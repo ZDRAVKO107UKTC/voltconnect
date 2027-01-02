@@ -120,13 +120,13 @@ export default function OcppMonitor() {
                       const awaiting = x.messageType === 'CALL' && !pairOf(x)?.reply;
                       return (
                         <tr key={x.id} onClick={() => setSel(x.id)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSel(x.id); } }} tabIndex={0} aria-selected={sel === x.id}
-                          className={cn('cursor-pointer border-t border-border/60 outline-none transition-colors hover:bg-interactive/50 focus-visible:bg-interactive', sel === x.id && 'bg-primary/[0.07] hover:bg-primary/[0.09]')}>
+                          className={cn('cursor-pointer border-t border-border/60 outline-hidden transition-colors hover:bg-interactive/50 focus-visible:bg-interactive', sel === x.id && 'bg-primary/[0.07] hover:bg-primary/9')}>
                           <td className="num whitespace-nowrap px-4 py-2 text-muted-foreground">{hms(x.createdAt)}</td>
                           <td className="px-2 py-2">{x.direction === 'IN' ? <ArrowDownLeft className="h-3.5 w-3.5 text-accent" aria-label={t('volt.ocpp.in')} /> : <ArrowUpRight className="h-3.5 w-3.5 text-volt" aria-label={t('volt.ocpp.out')} />}</td>
                           <td className="num whitespace-nowrap px-2 py-2">{x.ocppId ?? '—'}</td>
                           <td className="px-2 py-2"><span className={cn('rounded-[4px] border px-1.5 py-px font-mono text-[10px]', KIND_TONE[x.messageType] ?? 'border-border')}>{x.messageType}</span></td>
                           <td className="whitespace-nowrap px-2 py-2 font-semibold">{action}</td>
-                          <td className="num max-w-[9rem] truncate px-2 py-2 text-subtle" title={x.uniqueId ?? ''}>{x.uniqueId ?? '—'}</td>
+                          <td className="num max-w-36 truncate px-2 py-2 text-subtle" title={x.uniqueId ?? ''}>{x.uniqueId ?? '—'}</td>
                           <td className="num whitespace-nowrap px-4 py-2 text-right">{d != null ? `${d} ms` : awaiting ? <span className="text-warning">{t('volt.ocpp.pending')}</span> : '—'}</td>
                         </tr>
                       );

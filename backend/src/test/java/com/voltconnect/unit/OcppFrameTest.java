@@ -1,6 +1,6 @@
 package com.voltconnect.unit;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.voltconnect.ocpp.OcppError;
 import com.voltconnect.ocpp.OcppException;
 import com.voltconnect.ocpp.OcppFrame;
@@ -23,7 +23,7 @@ class OcppFrameTest {
         assertThat(call.action()).isEqualTo("Heartbeat");
 
         OcppFrame result = OcppFrame.parse(mapper, "[3,\"abc\",{\"status\":\"Accepted\"}]");
-        assertThat(result.payload().get("status").asText()).isEqualTo("Accepted");
+        assertThat(result.payload().get("status").asString()).isEqualTo("Accepted");
 
         OcppFrame error = OcppFrame.parse(mapper, "[4,\"abc\",\"NotSupported\",\"nope\",{}]");
         assertThat(error.errorCode()).isEqualTo("NotSupported");

@@ -43,7 +43,7 @@ function LinkStatus({ collapsed }: { collapsed?: boolean }) {
   const s = useLinkState();
   const ok = s === 'open';
   return (
-    <span className={cn('flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.1em]', ok ? 'text-success' : 'text-warning')} title={ok ? t('volt.connection.live') : t('volt.connection.reconnecting')}>
+    <span className={cn('flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-widest', ok ? 'text-success' : 'text-warning')} title={ok ? t('volt.connection.live') : t('volt.connection.reconnecting')}>
       <span className="relative flex h-2 w-2" aria-hidden>
         {ok && <span className="absolute inset-0 rounded-full bg-success" style={{ animation: 'vgPulse 1.8s ease-out infinite' }} />}
         <span className={cn('relative h-2 w-2 rounded-full', ok ? 'bg-success' : 'bg-warning')} />
@@ -109,7 +109,7 @@ function UserMenu({ user }: { user: User }) {
   const { t } = useTranslation();
   const { logout } = useAuth();
   const navigate = useNavigate();
-  const item = 'flex min-h-[38px] cursor-pointer select-none items-center gap-2 rounded-md px-2.5 text-sm outline-none data-[highlighted]:bg-interactive';
+  const item = 'flex min-h-[38px] cursor-pointer select-none items-center gap-2 rounded-md px-2.5 text-sm outline-hidden data-highlighted:bg-interactive';
   return (
     <DM.Root>
       <DM.Trigger asChild>
@@ -118,7 +118,7 @@ function UserMenu({ user }: { user: User }) {
         </Button>
       </DM.Trigger>
       <DM.Portal>
-        <DM.Content align="end" sideOffset={8} className="z-[1100] min-w-[240px] rounded-lg border border-border bg-card p-1.5 shadow-pop data-[state=open]:animate-fade-in">
+        <DM.Content align="end" sideOffset={8} className="z-1100 min-w-[240px] rounded-lg border border-border bg-card p-1.5 shadow-pop data-[state=open]:animate-fade-in">
           <div className="px-2.5 py-2">
             <p className="truncate text-sm font-semibold">{user.firstName} {user.lastName}</p>
             <p className="truncate font-mono text-[11px] text-muted-foreground">{user.email}</p>
@@ -146,7 +146,7 @@ function BottomNav({ onMore }: { onMore: () => void }) {
     : hasRole('TECHNICIAN') ? pick(['/maintenance', '/map', '/admin/stations', '/admin/sessions'])
       : pick(['/dashboard', '/map', '/charging', '/reservations']);
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-[600] border-t border-border bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden" aria-label={t('volt.groups.driver')}>
+    <nav className="fixed inset-x-0 bottom-0 z-600 border-t border-border bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-sm lg:hidden" aria-label={t('volt.groups.driver')}>
       <ul className="mx-auto grid max-w-lg grid-cols-5">
         {items.map((i) => (
           <li key={i.to}>
@@ -218,7 +218,7 @@ export default function AppLayout() {
       <CommandPalette open={palette} onOpenChange={setPalette} />
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-[500] border-b border-border bg-background/85 backdrop-blur">
+        <header className="sticky top-0 z-500 border-b border-border bg-background/85 backdrop-blur-sm">
           <div className="flex h-16 items-center gap-2 px-4 md:px-6">
             <Button variant="ghost" size="icon" className="-ml-2 lg:hidden" aria-label={t('nav.menu')} aria-expanded={open} onClick={() => setOpen(true)}><Menu className="h-5 w-5" /></Button>
             <div className="lg:hidden"><Logo compact /></div>
@@ -238,11 +238,11 @@ export default function AppLayout() {
                 : <Button size="sm" onClick={() => navigate('/login')}><LogIn className="h-4 w-4" /> <span className="hidden sm:inline">{t('nav.login')}</span></Button>}
             </div>
           </div>
-          <p className="flex items-center justify-center gap-1.5 border-t border-warning/20 bg-warning/[0.06] px-4 py-1 text-center text-[11px] font-medium text-warning xl:hidden">
+          <p className="flex items-center justify-center gap-1.5 border-t border-warning/20 bg-warning/6 px-4 py-1 text-center text-[11px] font-medium text-warning xl:hidden">
             <FlaskConical className="h-3 w-3 shrink-0" aria-hidden />{t('common.demoNotice')}
           </p>
         </header>
-        <main id="main" tabIndex={-1} className={cn('w-full flex-1 outline-none', fullBleed ? '' : 'mx-auto max-w-[1680px] p-4 pb-24 md:p-6 md:pb-24 lg:p-8 lg:pb-8')}><Outlet /></main>
+        <main id="main" tabIndex={-1} className={cn('w-full flex-1 outline-hidden', fullBleed ? '' : 'mx-auto max-w-[1680px] p-4 pb-24 md:p-6 md:pb-24 lg:p-8 lg:pb-8')}><Outlet /></main>
       </div>
       <BottomNav onMore={() => setOpen(true)} />
     </div>

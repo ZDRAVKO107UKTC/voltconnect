@@ -32,13 +32,13 @@ function Hero({ stations }: { stations: StationSummary[] | undefined }) {
     <section className="relative isolate overflow-hidden" aria-labelledby="hero-title">
       <div className="pointer-events-none absolute inset-0 -z-20" aria-hidden>
         <Photo id="hero" sizes="100vw" eager className="object-[65%_center] opacity-40 dark:opacity-50" />
-        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/85 to-background/30" />
-        <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-background to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-r from-background via-background/85 to-background/30" />
+        <div className="absolute inset-x-0 bottom-0 h-48 bg-linear-to-t from-background to-transparent" />
       </div>
-      <div className="vg-grid pointer-events-none absolute inset-0 -z-10 [mask-image:radial-gradient(70%_70%_at_70%_40%,black,transparent)]" aria-hidden />
+      <div className="vg-grid pointer-events-none absolute inset-0 -z-10 mask-[radial-gradient(70%_70%_at_70%_40%,black,transparent)]" aria-hidden />
       <div className="mx-auto grid max-w-[1320px] items-center gap-10 px-5 pb-16 pt-12 lg:min-h-[calc(100dvh-4rem)] lg:grid-cols-[1.05fr_1fr] lg:gap-6 lg:pb-10 lg:pt-6">
         <div className="relative z-10" style={{ animation: 'vgFadeUp 600ms both' }}>
-          <p className="inline-flex items-center gap-2.5 rounded-md border border-border bg-surface px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.1em] text-muted-foreground">
+          <p className="inline-flex items-center gap-2.5 rounded-md border border-border bg-surface px-3 py-1.5 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
             <span className="relative flex h-2 w-2" aria-hidden><span className="absolute inset-0 rounded-full bg-success" style={{ animation: 'vgPulse 1.8s ease-out infinite' }} /><span className="relative h-2 w-2 rounded-full bg-success" /></span>
             {stations ? t('volt.home.status', { online, total }) : t('common.loading')}
           </p>
@@ -47,12 +47,12 @@ function Hero({ stations }: { stations: StationSummary[] | undefined }) {
               <span key={i} className={i === a.length - 1 ? 'text-volt' : undefined}>{w}{i < a.length - 1 ? ' ' : ''}</span>
             ))}
           </h1>
-          <p className="mt-7 max-w-[34rem] text-lg leading-relaxed text-muted-foreground">{t('volt.home.lead')}</p>
+          <p className="mt-7 max-w-136 text-lg leading-relaxed text-muted-foreground">{t('volt.home.lead')}</p>
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <Button asChild size="lg"><Link to="/map">{t('volt.home.cta')}<ArrowRight className="h-4 w-4" aria-hidden /></Link></Button>
             <Button asChild size="lg" variant="outline"><a href="#network">{t('volt.home.cta2')}<ArrowDownRight className="h-4 w-4" aria-hidden /></a></Button>
           </div>
-          <dl className="mt-12 grid max-w-[34rem] grid-cols-2 gap-x-8 gap-y-6 border-t border-border pt-6 sm:grid-cols-4">
+          <dl className="mt-12 grid max-w-136 grid-cols-2 gap-x-8 gap-y-6 border-t border-border pt-6 sm:grid-cols-4">
             {kpis.map((k) => (
               <div key={k.l}>
                 <dt className="sr-only">{k.l}</dt>
@@ -63,12 +63,12 @@ function Hero({ stations }: { stations: StationSummary[] | undefined }) {
           </dl>
         </div>
         <div className="relative">
-          <div className="relative aspect-[600/460] w-full [perspective:1400px]">
-            <div className="h-full w-full [transform:rotateX(14deg)_rotateZ(-2deg)] [transform-style:preserve-3d]">
+          <div className="relative aspect-600/460 w-full perspective-[1400px]">
+            <div className="h-full w-full transform-[rotateX(14deg)_rotateZ(-2deg)] transform-3d">
               {stations ? <EnergyFlow nodes={nodes} intro /> : <Skeleton className="h-full w-full" />}
             </div>
           </div>
-          <p className="mt-2 flex items-center justify-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.1em] text-warning">
+          <p className="mt-2 flex items-center justify-center gap-1.5 font-mono text-[10.5px] uppercase tracking-widest text-warning">
             <FlaskConical className="h-3 w-3" aria-hidden />{t('volt.simulated')} · {t('volt.simulatedHint')}
           </p>
         </div>
@@ -93,13 +93,13 @@ export default function Landing() {
       <section className="relative isolate overflow-hidden border-t border-border" aria-labelledby="h-final">
         <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
           <Photo id="station4" sizes="100vw" className="opacity-35 dark:opacity-45" />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-background/50" />
+          <div className="absolute inset-0 bg-linear-to-t from-background via-background/80 to-background/50" />
         </div>
-        <div className="vg-grid pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_top,black,transparent)]" aria-hidden />
+        <div className="vg-grid pointer-events-none absolute inset-0 mask-[linear-gradient(to_top,black,transparent)]" aria-hidden />
         <div className="relative mx-auto flex max-w-[1320px] flex-col items-start gap-8 px-5 py-28 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="eyebrow text-primary">{t('volt.tagline')}</p>
-            <h2 id="h-final" className="mt-4 max-w-3xl text-[clamp(2.5rem,6vw,5rem)] font-semibold leading-[0.95] tracking-[-0.05em]">{t('volt.home.finalT')}</h2>
+            <h2 id="h-final" className="mt-4 max-w-3xl text-[clamp(2.5rem,6vw,5rem)] font-semibold leading-[0.95] tracking-tighter">{t('volt.home.finalT')}</h2>
             <p className="mt-5 max-w-xl text-lg text-muted-foreground">{t('volt.home.finalD')}</p>
           </div>
           <div className="flex flex-wrap gap-3">

@@ -91,7 +91,7 @@ export default function Cockpit() {
             <div className="relative isolate flex h-full min-h-[240px] flex-col items-start justify-center gap-3">
               <div className="pointer-events-none absolute -bottom-5 -right-5 -top-14 -z-10 w-full sm:w-3/5" aria-hidden>
                 <Photo id="plug" sizes="(min-width: 1024px) 40vw, 100vw" className="opacity-30 sm:opacity-60" />
-                <div className="absolute inset-0 bg-gradient-to-r from-card via-card/70 to-transparent" />
+                <div className="absolute inset-0 bg-linear-to-r from-card via-card/70 to-transparent" />
               </div>
               <span className="flex h-12 w-12 items-center justify-center rounded-lg border border-border bg-interactive"><Zap className="h-5 w-5 text-subtle" aria-hidden /></span>
               <p className="font-display text-xl font-semibold">{t('volt.cockpit.activeNone')}</p>
@@ -139,7 +139,7 @@ export default function Cockpit() {
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={byDay} margin={{ left: 0, right: 0, top: 4 }}>
                   <XAxis dataKey="d" {...axis} minTickGap={24} />
-                  <Tooltip {...tooltipStyle} formatter={(v: number) => [`${num(v, 2)} kWh`, t('session.energy')]} />
+                  <Tooltip {...tooltipStyle} formatter={(v) => [`${num(Number(v), 2)} kWh`, t('session.energy')]} />
                   <Bar dataKey="kwh" fill={SERIES.green} radius={[2, 2, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>

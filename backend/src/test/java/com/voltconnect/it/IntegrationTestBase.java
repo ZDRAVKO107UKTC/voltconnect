@@ -1,7 +1,7 @@
 package com.voltconnect.it;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -10,7 +10,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
-import org.testcontainers.containers.PostgreSQLContainer;
+import org.testcontainers.postgresql.PostgreSQLContainer;
 
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -28,7 +28,7 @@ public abstract class IntegrationTestBase {
 
     static final String PASSWORD = "Test1234!";
     static final String STATION_PASSWORD = "station-test-pass";
-    static final PostgreSQLContainer<?> DB = new PostgreSQLContainer<>("postgres:16-alpine");
+    static final PostgreSQLContainer DB = new PostgreSQLContainer("postgres:16-alpine");
 
     static {
         DB.start();
@@ -75,7 +75,7 @@ public abstract class IntegrationTestBase {
         if (r.status() != 200) {
             throw new IllegalStateException("login failed " + r);
         }
-        return r.body().get("accessToken").asText();
+        return r.body().get("accessToken").asString();
     }
 
     protected long userId(String email) {

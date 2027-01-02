@@ -107,7 +107,7 @@ export function ProcessSection() {
       <div className="mx-auto max-w-[1320px] px-5 py-24">
         <SectionHead id="h-process" kicker={t('volt.home.processK')} title={t('volt.home.processT')} />
         <ol className="relative mt-14 grid gap-10 md:grid-cols-3 md:gap-0">
-          <span className="absolute left-0 right-0 top-[22px] hidden h-px bg-border md:block" aria-hidden><span className="block h-full w-1/4 bg-gradient-to-r from-transparent via-primary to-transparent" style={{ animation: 'vgScan 4s linear infinite' }} /></span>
+          <span className="absolute left-0 right-0 top-[22px] hidden h-px bg-border md:block" aria-hidden><span className="block h-full w-1/4 bg-linear-to-r from-transparent via-primary to-transparent" style={{ animation: 'vgScan 4s linear infinite' }} /></span>
           {steps.map((s, i) => (
             <li key={s.title} className="relative md:pr-10">
               <span className="relative z-10 flex h-11 w-11 items-center justify-center rounded-lg border border-primary/50 bg-background text-primary"><s.icon className="h-5 w-5" aria-hidden /></span>

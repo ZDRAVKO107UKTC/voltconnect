@@ -18,13 +18,13 @@ export function AuthCard({ title, subtitle, children, footer }: { title: string;
             <h1 className="mt-6 text-[2rem] font-semibold leading-tight tracking-[-0.03em]">{title}</h1>
             {subtitle && <p className="mt-2 text-[17px] text-muted-foreground">{subtitle}</p>}
           </div>
-          <div className="space-y-5 rounded-3xl bg-card p-6 shadow-card ring-1 ring-foreground/[0.06] sm:p-8">{children}</div>
+          <div className="space-y-5 rounded-3xl bg-card p-6 shadow-card ring-1 ring-foreground/6 sm:p-8">{children}</div>
           {footer && <div className="mt-6 text-center text-sm text-muted-foreground">{footer}</div>}
         </div>
       </div>
       <figure className="relative m-3 hidden overflow-hidden rounded-3xl lg:block">
         <Photo id="auth" alt={t('volt.photo.auth')} sizes="45vw" eager />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" aria-hidden />
+        <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/75 via-black/10 to-transparent" aria-hidden />
         <figcaption className="absolute inset-x-0 bottom-0 p-8 text-white">
           <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-white/70">VoltConnect</p>
           <p className="mt-2 max-w-sm text-2xl font-semibold leading-tight tracking-[-0.02em]">{t('volt.tagline')}</p>

@@ -112,7 +112,7 @@ export default function Simulation() {
           </div>
           <Card>
             <CardHeader><CardTitle className="text-base">{t('sim.stationsState')}</CardTitle></CardHeader>
-            <CardContent className="max-h-[32rem] overflow-auto p-0">
+            <CardContent className="max-h-128 overflow-auto p-0">
               <Table>
                 <THead><Tr><Th>ID</Th><Th>{t('common.status')}</Th><Th>{t('station.connectors')}</Th></Tr></THead>
                 <TBody>{data.stations.map((s) => (
